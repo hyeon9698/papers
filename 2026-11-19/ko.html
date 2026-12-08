@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Daily Papers</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--text:#1d1d1f;--muted:#6b6b70;--line:#e2dfd7;--accent:#2f5bd3;--err:#a8341f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#131416;--card:#1c1d20;--text:#ececee;--muted:#9a9aa2;--line:#2e3035;--accent:#8aa8ff;--err:#ff8f7a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;padding:16px}
+.lock{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:var(--muted);font-size:14px}
+input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+label{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);margin:10px 0 14px}
+button{width:100%;font:inherit;font-size:15px;font-weight:600;padding:10px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}#dp-err{color:var(--err);font-size:13.5px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main class="lock" id="dp-lock" hidden>
+<h1>Daily Papers</h1>
+<p>비밀번호를 입력해야 볼 수 있습니다.</p>
+<form id="dp-form">
+<input type="password" id="dp-pw" autocomplete="current-password" aria-label="비밀번호" required autofocus>
+<label><input type="checkbox" id="dp-remember"> 이 기기에서 기억하기</label>
+<button id="dp-go" type="submit">열기</button>
+<p id="dp-err" role="alert" hidden>비밀번호가 맞지 않습니다.</p>
+</form>
+</main>
+<noscript>이 페이지는 JavaScript로 복호화됩니다.</noscript>
+<script id="dp-payload" type="application/json">{"v": 1, "z": 1, "salt": "nyGgl2EM0skX/wIrBmTlfQ==", "iter": 600000, "iv": "GF9jaF6e/ZTG6PEY", "ct": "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"}</script>
+<script>
+(async function () {
+  var P = JSON.parse(document.getElementById('dp-payload').textContent);
+  var K = 'rn-key-' + P.salt;
+  function bytes(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function text(b) { var s = ''; b.forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); }
+  function get() { try { return sessionStorage.getItem(K) || localStorage.getItem(K); } catch (e) { return null; } }
+  function forget() { try { sessionStorage.removeItem(K); localStorage.removeItem(K); } catch (e) {} }
+  async function decrypt(raw) {
+    var key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(P.iv) }, key, bytes(P.ct));
+    if (!P.z) return new TextDecoder().decode(pt);
+    var stream = new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).text();
+  }
+  function show(html) {
+    // swap the DOM in place (document.write during page load can leave the load hanging)
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    document.replaceChild(document.importNode(doc.documentElement, true), document.documentElement);
+    document.querySelectorAll('script').forEach(function (old) {
+      var s = document.createElement('script');  // imported scripts don't run; recreate them
+      Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+      if (old.src) s.async = false;  // keep document order (KaTeX before its auto-render)
+      s.text = old.text;
+      old.replaceWith(s);
+    });
+  }
+  var saved = get();
+  if (saved) {
+    try { show(await decrypt(bytes(saved))); return; } catch (e) { forget(); }
+  }
+  var lock = document.getElementById('dp-lock');
+  lock.hidden = false;
+  document.getElementById('dp-form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var go = document.getElementById('dp-go'), err = document.getElementById('dp-err');
+    go.disabled = true; err.hidden = true;
+    try {
+      var pw = new TextEncoder().encode(document.getElementById('dp-pw').value);
+      var base = await crypto.subtle.importKey('raw', pw, 'PBKDF2', false, ['deriveBits']);
+      var raw = new Uint8Array(await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(P.salt), iterations: P.iter }, base, 256));
+      var html = await decrypt(raw);
+      try {
+        sessionStorage.setItem(K, text(raw));
+        if (document.getElementById('dp-remember').checked) localStorage.setItem(K, text(raw));
+      } catch (e) {}
+      show(html);
+    } catch (e) {
+      err.hidden = false; go.disabled = false;
+      document.getElementById('dp-pw').select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
